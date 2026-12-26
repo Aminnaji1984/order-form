@@ -1,7 +1,4 @@
-```yaml
-name: Build Android APK
 
-on:
   workflow_dispatch:
   push:
     paths:
@@ -35,4 +32,4 @@ jobs:
           name: Pishkharid-APK
           path: apk/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
-```
+
