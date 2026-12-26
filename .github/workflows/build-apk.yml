@@ -1,4 +1,4 @@
-
+```yaml
 name: Build Android APK
 
 on:
@@ -34,3 +34,5 @@ jobs:
         with:
           name: Pishkharid-APK
           path: apk/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+```
