@@ -55,7 +55,6 @@ class MainActivity : Activity() {
         if (key != null) fields[key] = e
         return e
     }
-   ```kotlin
 private fun buildScreen() {
     val scroll = ScrollView(this)
     scroll.isFillViewport = true
