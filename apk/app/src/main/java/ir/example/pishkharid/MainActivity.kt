@@ -183,7 +183,6 @@ private fun buildScreen() {
         gravity = Gravity.CENTER
     })
 }
-```
     private fun space(parent: LinearLayout, h: Int) {
         parent.addView(View(this), LinearLayout.LayoutParams(1, dp(h)))
     }
