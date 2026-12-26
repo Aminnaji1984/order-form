@@ -1,5 +1,6 @@
 
 
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -13,6 +14,7 @@ android {
         applicationId = "ir.example.pishkharid"
         minSdk = 26
         targetSdk = 35
+
         versionCode = 1
         versionName = "1.0"
     }
@@ -26,3 +28,4 @@ android {
         jvmTarget = "17"
     }
 }
+
