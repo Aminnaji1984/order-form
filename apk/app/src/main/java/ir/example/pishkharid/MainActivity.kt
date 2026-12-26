@@ -55,84 +55,136 @@ class MainActivity : Activity() {
         if (key != null) fields[key] = e
         return e
     }
-    private fun buildScreen() {
-        val scroll = ScrollView(this).apply { fillViewport = true }
-        root = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL; setPadding(dp(16), dp(14), dp(16), dp(28))
-            layoutDirection = View.LAYOUT_DIRECTION_RTL
-        }
-        scroll.addView(root)
-        setContentView(scroll)
+   ```kotlin
+private fun buildScreen() {
+    val scroll = ScrollView(this)
+    scroll.isFillViewport = true
 
-        val top = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
-        }
-        val titleBox = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; layoutParams = LinearLayout.LayoutParams(0, -2, 1f) }
-        titleBox.addView(TextView(this).apply {
-            text = "پیش‌خرید و طعم‌میزبان"; textSize = 22f; setTextColor(ink)
-            typeface = Typeface.create("sans-serif", Typeface.BOLD)
-        })
-        titleBox.addView(TextView(this).apply {
-            text = "فرم درخواست کالا"; textSize = 13f; setTextColor(muted)
-        })
-        val mark = TextView(this).apply {
-            text = "ط"; textSize = 24f; gravity = Gravity.CENTER; setTextColor(Color.WHITE)
-            background = android.graphics.drawable.GradientDrawable().apply {
-                setColor(teal); shape = android.graphics.drawable.GradientDrawable.OVAL
-            }
-            layoutParams = LinearLayout.LayoutParams(dp(52), dp(52))
-        }
-        top.addView(titleBox); top.addView(mark); root.addView(top)
-        space(root, 14)
-        section("اطلاعات درخواست")
-        field("تاریخ", "date", "مثلاً ۱۴۰۵/۰۱/۱۵")
-        field("نام شرکت", "company", "نام شرکت یا مجموعه")
-        selectionGroup("نام بازاریاب", "marketer", listOf(
-            "دنیا الله وردی", "سمیرا فخاریان", "الهه آجورلو", "ابراهیم پژمان",
-            "مسعود عبدالهی", "حمزه نوروزی", "احسان عابدینی"
-        ))
-        selectionGroup("تأیید کننده", "approver", listOf(
-            "محمدرضا حضرتی", "پیمان شهماری"
-        ))
-        field("آدرس", "address", "نشانی کامل")
-        field("تلفن", "phone", "شماره تماس")
-        space(root, 14)
-        section("فهرست کالاها")
-        val note = TextView(this).apply {
-            text = "برای هر کالا، نام، تعداد، قیمت پیشنهادی و توضیحات را وارد کنید."
-            textSize = 12f; setTextColor(muted); gravity = Gravity.RIGHT
-        }
-        root.addView(note); space(root, 8)
-        for (i in 1..15) addItemCard(i)
-        space(root, 12)
-        section("توضیحات و شرایط")
-        field("شرایط تسویه", "payment", "شرایط پرداخت و تسویه", false)
-        field("توضیحات تکمیلی", "notes", "توضیحات دیگر", false)
-        space(root, 14)
-        section("تأیید و امضا")
-        field("نام و امضای بازاریاب", "sign_marketer", "نام / محل امضا")
-        field("نام و امضای مدیر فروش", "sign_manager", "نام / محل امضا")
-        space(root, 16)
-
-        val save = actionButton("ذخیره اطلاعات", teal)
-        root.addView(save); save.setOnClickListener { saveForm(); toast("اطلاعات روی گوشی ذخیره شد.") }
-        space(root, 8)
-        val pdf = actionButton("دریافت خروجی PDF", Color.rgb(36, 76, 91))
-        root.addView(pdf); pdf.setOnClickListener {
-            saveForm()
-            val intent = Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
-                addCategory(Intent.CATEGORY_OPENABLE); type = "application/pdf"
-                putExtra(Intent.EXTRA_TITLE, "فرم-پیش-خرید.pdf")
-            }
-            startActivityForResult(intent, createPdfCode)
-        }
-        space(root, 10)
-        root.addView(TextView(this).apply {
-            text = "تمام اطلاعات به‌صورت محلی ذخیره می‌شوند؛ این برنامه برای کارکردن به اینترنت نیاز ندارد."
-            textSize = 11f; setTextColor(muted); gravity = Gravity.CENTER
-        })
+    root = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        setPadding(dp(16), dp(14), dp(16), dp(28))
+        layoutDirection = View.LAYOUT_DIRECTION_RTL
     }
 
+    scroll.addView(root)
+    setContentView(scroll)
+
+    val top = LinearLayout(this).apply {
+        orientation = LinearLayout.HORIZONTAL
+        gravity = Gravity.CENTER_VERTICAL
+    }
+
+    val titleBox = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        layoutParams = LinearLayout.LayoutParams(0, -2, 1f)
+    }
+
+    titleBox.addView(TextView(this).apply {
+        text = "پیش‌خرید و طعم‌میزبان"
+        textSize = 22f
+        setTextColor(ink)
+        typeface = Typeface.create("sans-serif", Typeface.BOLD)
+    })
+
+    titleBox.addView(TextView(this).apply {
+        text = "فرم درخواست کالا"
+        textSize = 13f
+        setTextColor(muted)
+    })
+
+    val mark = TextView(this).apply {
+        text = "ط"
+        textSize = 24f
+        gravity = Gravity.CENTER
+        setTextColor(Color.WHITE)
+        background = android.graphics.drawable.GradientDrawable().apply {
+            setColor(teal)
+            shape = android.graphics.drawable.GradientDrawable.OVAL
+        }
+        layoutParams = LinearLayout.LayoutParams(dp(52), dp(52))
+    }
+
+    top.addView(titleBox)
+    top.addView(mark)
+    root.addView(top)
+
+    space(root, 14)
+    section("اطلاعات درخواست")
+    field("تاریخ", "date", "مثلاً ۱۴۰۵/۰۱/۱۵")
+    field("نام شرکت", "company", "نام شرکت یا مجموعه")
+
+    selectionGroup("نام بازاریاب", "marketer", listOf(
+        "دنیا الله وردی", "سمیرا فخاریان", "الهه آجورلو",
+        "ابراهیم پژمان", "مسعود عبدالهی", "حمزه نوروزی",
+        "احسان عابدینی"
+    ))
+
+    selectionGroup("تأیید کننده", "approver", listOf(
+        "محمدرضا حضرتی", "پیمان شهماری"
+    ))
+
+    field("آدرس", "address", "نشانی کامل")
+    field("تلفن", "phone", "شماره تماس")
+
+    space(root, 14)
+    section("فهرست کالاها")
+
+    val note = TextView(this).apply {
+        text = "برای هر کالا، نام، تعداد، قیمت پیشنهادی و توضیحات را وارد کنید."
+        textSize = 12f
+        setTextColor(muted)
+        gravity = Gravity.RIGHT
+    }
+
+    root.addView(note)
+    space(root, 8)
+
+    for (i in 1..15) addItemCard(i)
+
+    space(root, 12)
+    section("توضیحات و شرایط")
+    field("شرایط تسویه", "payment", "شرایط پرداخت و تسویه", false)
+    field("توضیحات تکمیلی", "notes", "توضیحات دیگر", false)
+
+    space(root, 14)
+    section("تأیید و امضا")
+    field("نام و امضای بازاریاب", "sign_marketer", "نام / محل امضا")
+    field("نام و امضای مدیر فروش", "sign_manager", "نام / محل امضا")
+
+    space(root, 16)
+
+    val save = actionButton("ذخیره اطلاعات", teal)
+    root.addView(save)
+    save.setOnClickListener {
+        saveForm()
+        toast("اطلاعات روی گوشی ذخیره شد.")
+    }
+
+    space(root, 8)
+
+    val pdf = actionButton("دریافت خروجی PDF", Color.rgb(36, 76, 91))
+    root.addView(pdf)
+
+    pdf.setOnClickListener {
+        saveForm()
+        val intent = Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
+            addCategory(Intent.CATEGORY_OPENABLE)
+            type = "application/pdf"
+            putExtra(Intent.EXTRA_TITLE, "فرم-پیش-خرید.pdf")
+        }
+        startActivityForResult(intent, createPdfCode)
+    }
+
+    space(root, 10)
+
+    root.addView(TextView(this).apply {
+        text = "تمام اطلاعات به‌صورت محلی ذخیره می‌شوند؛ این برنامه برای کارکردن به اینترنت نیاز ندارد."
+        textSize = 11f
+        setTextColor(muted)
+        gravity = Gravity.CENTER
+    })
+}
+```
     private fun space(parent: LinearLayout, h: Int) {
         parent.addView(View(this), LinearLayout.LayoutParams(1, dp(h)))
     }
